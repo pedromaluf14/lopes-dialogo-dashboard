@@ -27,15 +27,22 @@ jobs:
           WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
         run: python scripts/fetch_windsor.py
 
+      - name: Buscar e-mails no RD Station
+        env:
+          RD_CLIENT_ID: ${{ secrets.RD_CLIENT_ID }}
+          RD_CLIENT_SECRET: ${{ secrets.RD_CLIENT_SECRET }}
+          RD_REFRESH_TOKEN: ${{ secrets.RD_REFRESH_TOKEN }}
+        run: python scripts/fetch_rd.py
+
       - name: Commitar dados se mudaram
         run: |
           git config user.name "painel-bot"
           git config user.email "painel-bot@users.noreply.github.com"
-          git add -A metrics.json assets/
+          git add -A metrics.json rd.json assets/
           if git diff --cached --quiet; then
             echo "Sem mudanças nos dados."
           else
-            git commit -m "Atualiza dados do Windsor.ai"
+            git commit -m "Atualiza dados do Windsor.ai e do RD Station"
             git pull --rebase
             git push
           fi

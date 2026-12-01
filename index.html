@@ -50,7 +50,7 @@ button,input,select{ font:inherit; color:inherit; }
 .lopes{ background:#fff; border-radius:8px; padding:5px 10px; display:inline-flex; }
 .lopes img{ height:30px; width:auto; display:block; }
 .tabs{ display:flex; gap:4px; background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:10px; padding:4px; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
-.tab-btn{ border:0; background:none; color:var(--ink-soft); font-weight:500; font-size:13.5px; padding:7px 16px; border-radius:7px; cursor:pointer; }
+.tab-btn{ white-space:nowrap; border:0; background:none; color:var(--ink-soft); font-weight:500; font-size:13.5px; padding:7px 16px; border-radius:7px; cursor:pointer; }
 .tab-btn:hover{ color:#fff; background:rgba(255,255,255,.06); }
 .tab-btn.active{ background:#fff; color:#111; font-weight:600; }
 .by{ display:inline-flex; align-items:center; gap:8px; font-size:11px; color:var(--muted); letter-spacing:.06em; }
@@ -348,6 +348,41 @@ footer{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; fo
 .load-err{ background:var(--card); border:1px solid var(--line-2); border-radius:var(--r); padding:18px 20px; color:var(--ink-soft); }
 .eng-empty{ color:var(--muted); font-size:13px; margin:0; }
 .ads-empty{ grid-column:1/-1; margin:0; padding:6px 2px; }
+
+/* ===== aba E-mail/RD ===== */
+.flows{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.flow{ background:var(--card-2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:14px; min-width:0; }
+.flow-h{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.flow-h h3{ font-size:17px; font-weight:600; letter-spacing:-.01em; }
+.chip{ display:inline-flex; align-items:center; gap:6px; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); border:1px solid var(--line-2); border-radius:4px; padding:2px 8px; }
+.chip i{ width:6px; height:6px; border-radius:1px; background:var(--good); }
+.mini-funnel{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.mini-funnel div{ background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; display:flex; flex-direction:column; gap:2px; min-width:0; }
+.mini-funnel .l{ font-size:10px; letter-spacing:.1em; color:var(--muted); }
+.mini-funnel .v{ font-size:19px; font-weight:500; letter-spacing:-.02em; }
+.mini-funnel .r{ font-size:11px; color:var(--ink-soft); }
+.mini-funnel div:last-child .v{ color:var(--pink); }
+.steps{ list-style:none; margin:0; padding:0; }
+.steps li{ display:grid; grid-template-columns:28px minmax(0,1fr) 64px 64px 56px; gap:10px; align-items:center; padding:9px 2px; border-top:1px solid var(--line); font-size:13px; }
+.steps li.head{ border-top:0; padding-top:0; font-size:10px; letter-spacing:.1em; color:var(--muted); text-transform:uppercase; }
+.steps .n{ font-family:var(--mono); font-size:11px; color:var(--muted); }
+.steps .t{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.steps .c{ text-align:right; font-family:var(--mono); }
+.steps li.wait .c,.steps li.wait .t{ color:var(--muted); }
+.flow-empty{ margin:0; font-size:12.5px; color:var(--muted); }
+.em-table{ display:flex; flex-direction:column; }
+.em-row{ display:grid; grid-template-columns:minmax(0,1fr) 80px 80px 80px 70px; gap:12px; align-items:center; padding:11px 4px; border-top:1px solid var(--line); font-size:13px; }
+.em-row.head{ border-top:0; padding-top:0; font-size:10px; letter-spacing:.1em; color:var(--muted); text-transform:uppercase; }
+.em-row .t{ display:flex; flex-direction:column; min-width:0; } .em-row .t b{ font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .em-row .t small{ font-size:11.5px; color:var(--muted); }
+.em-row .c{ text-align:right; font-family:var(--mono); }
+.em-note{ margin:12px 0 0; font-size:11.5px; color:var(--muted); }
+@media (max-width:900px){ .flows{ grid-template-columns:1fr; } }
+@media (max-width:640px){
+  .steps li{ grid-template-columns:20px minmax(0,1fr) 62px 62px; gap:6px; } .steps li.head{ letter-spacing:.03em; font-size:9.5px; } .steps .hide-sm{ display:none; }
+  .tab-btn{ white-space:nowrap; padding:7px 11px; font-size:13px; }
+  .em-row{ grid-template-columns:minmax(0,1fr) 62px 62px; } .em-row .hide-sm{ display:none; }
+  .mini-funnel .v{ font-size:16px; }
+}
 </style>
 </head>
 <body>
@@ -359,6 +394,7 @@ footer{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; fo
     <nav class="tabs" role="tablist">
       <button class="tab-btn active" role="tab" aria-selected="true" data-tab="geral">Visão geral</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="produtos">Empreendimentos</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="email">E-mail/RD</button>
     </nav>
     <div class="nav-right">
       <span class="by mono">by <img src="assets/logo-luziac-branco.png" alt="LUZIAC marketing imobiliário" class="luziac logo-dark"><img src="assets/logo-luziac.png" alt="LUZIAC marketing imobiliário" class="luziac logo-light"></span>
@@ -500,7 +536,47 @@ footer{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; fo
     </div>
   </div>
 
-  <footer class="mono"><span>DADOS · META ADS VIA WINDSOR.AI · ATUALIZA DE HORA EM HORA</span><span id="foot-updated"></span></footer>
+  <!-- ===== E-MAIL / RD STATION ===== -->
+  <div class="tab-panel" data-panel="email" role="tabpanel">
+    <section class="hero hero-sm">
+      <span class="tag mono"><span class="v">RD STATION</span>E-mail marketing<span class="live"></span></span>
+      <h1 class="hero-title sm"><span class="grad" id="em-clicks">—</span> <span id="em-clicks-l">cliques para o WhatsApp</span><br><span class="soft" id="em-when">carregando…</span></h1>
+      <p class="summary" id="em-summary"></p>
+      <div class="filter-row">
+        <div class="seg" id="em-periods">
+          <button type="button" class="seg-btn active" data-p="7d" title="Os últimos 7 dias, contando hoje.">Últimos 7 dias</button>
+          <button type="button" class="seg-btn" data-p="month" title="Do dia 1 até hoje.">Este mês</button>
+          <button type="button" class="seg-btn" data-p="all" title="Tudo o que o RD deixa consultar (até 45 dias).">Desde o início</button>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi glass"><span class="label mono">ENTREGUES <span class="help" tabindex="0" role="note" aria-label="E-mails que chegaram na caixa de entrada das pessoas no período." data-tip="E-mails que chegaram na caixa de entrada das pessoas no período.">?</span></span><span class="value mono" id="em-deliv">—</span><span class="delta"><span class="prev" id="em-deliv-d"></span></span></div>
+        <div class="kpi glass"><span class="label mono">ABRIRAM <span class="help" tabindex="0" role="note" aria-label="Quantas pessoas abriram os e-mails, e a porcentagem sobre os entregues." data-tip="Quantas pessoas abriram os e-mails, e a porcentagem sobre os entregues.">?</span></span><span class="value mono" id="em-open">—</span><span class="delta"><span class="prev" id="em-open-d"></span></span></div>
+        <div class="kpi glass"><span class="label mono">TAXA DE CLIQUE <span class="help" tabindex="0" role="note" aria-label="Porcentagem dos e-mails entregues em que a pessoa clicou. Todo clique leva para o WhatsApp." data-tip="Porcentagem dos e-mails entregues em que a pessoa clicou. Todo clique leva para o WhatsApp.">?</span></span><span class="value mono" id="em-ctr">—</span><span class="delta"><span class="prev" id="em-ctr-d"></span></span></div>
+        <div class="kpi glass"><span class="label mono">BASE NAS RÉGUAS <span class="help" tabindex="0" role="note" aria-label="Contatos que receberam e-mail das réguas de reaquecimento no período." data-tip="Contatos que receberam e-mail das réguas de reaquecimento no período.">?</span></span><span class="value mono" id="em-base">—</span><span class="delta"><span class="prev" id="em-base-d"></span></span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></span>
+        <div><h2>Réguas de reaquecimento</h2><span class="card-sub" id="em-flows-sub">Uma régua por região · 4 e-mails, 3 dias entre cada</span></div></div>
+      <div class="flows" id="em-flows"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-7"/><path d="M14 8h6v6"/></svg></span>
+        <div><h2>Cliques para o WhatsApp por dia</h2><span class="card-sub" id="em-chart-sub"></span></div></div>
+      <svg id="em-chart" class="chart" role="img" aria-label="Cliques por dia nos e-mails"></svg>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span class="ico"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></span>
+        <div><h2>Disparos avulsos</h2><span class="card-sub" id="em-camps-sub">E-mails enviados de uma vez para a base</span></div></div>
+      <div class="em-table" id="em-camps"></div>
+    </section>
+  </div>
+
+  <footer class="mono"><span>DADOS · META ADS VIA WINDSOR.AI · E-MAIL VIA RD STATION · ATUALIZA DE HORA EM HORA</span><span id="foot-updated"></span></footer>
 </div>
 <div class="tip" id="tip" role="tooltip"></div>
 <script>/* ===== Painel de campanhas · Lopes Diálogo =====
@@ -688,7 +764,7 @@ function lineChart(svg, series, opts={}){
   const tip=$('#tip'), cross=svg.querySelector('.cross');
   svg.querySelectorAll('.hit').forEach(h=>{
     const show=()=>{ const i=+h.dataset.i; cross.setAttribute('x1',x(i)); cross.setAttribute('x2',x(i)); cross.style.opacity=1;
-      tip.innerHTML=`<b>${longDay(days[i],{weekday:'short',day:'numeric',month:'short'})}</b><br>${leadsTxt(series[i])}`+(opts.spend?`<br>${brl(opts.spend[i])} investidos`:'');
+      tip.innerHTML=`<b>${longDay(days[i],{weekday:'short',day:'numeric',month:'short'})}</b><br>${(opts.fmt||leadsTxt)(series[i])}`+(opts.spend?`<br>${brl(opts.spend[i])} investidos`:'');
       tip.classList.add('show'); };
     h.addEventListener('pointerenter',show);
     h.addEventListener('pointermove',e=>{ show(); tip.style.left=e.clientX+'px'; tip.style.top=(e.clientY-14)+'px'; });
@@ -910,6 +986,84 @@ fetch('metrics.json?t='+Date.now(),{cache:'no-store'}).then(r=>{ if (!r.ok) thro
   console.error(err);
   $('#vg-title-period').textContent='dados indisponíveis';
   $('.hero').insertAdjacentHTML('beforeend','<p class="load-err">Não foi possível carregar os dados agora. Tente atualizar a página em alguns minutos.</p>');
+});
+
+/* =============== E-MAIL / RD STATION =============== *
+   Lê rd.json (gravado pelo GitHub Action a partir da API do RD Station Marketing).
+   O RD agrupa pela data de ENVIO: aberturas e cliques de um e-mail contam no dia em que ele saiu.
+   Números: [entregues, aberturas, cliques, bounces, descadastros, contatos]. Todo clique leva ao WhatsApp. */
+const REGUAS = [
+  { label:'Tatuapé', match:'Reaquecimento Tatuapé', since:'2026-12-01' },
+  { label:'Butantã', match:'Reaquecimento Butantã', since:'2026-12-01' },
+];
+let RD=null, emPeriod='7d';
+function emRange(){
+  const t=RD.today;
+  if (emPeriod==='7d') return { a:add(t,-6), b:t, lbl:'nos últimos 7 dias' };
+  if (emPeriod==='month') return { a:t.slice(0,8)+'01', b:t, lbl:`em ${monthName(t)}` };
+  return { a:RD.start, b:t, lbl:'desde o início' };
+}
+const zero=()=>[0,0,0,0,0,0], addN=(x,y)=>x.map((v,i)=>v+(y[i]||0));
+const clicksTxt=n=>int(n)+(n===1?' clique':' cliques');
+const rate=(a,b)=>b?pct2(a/b):'—';
+function emailName(full, flow){ return full.replace(/^\[LUZIAC\]\s*/,'').replace(new RegExp('^.*'+flow.match+'\\s*[-–]\\s*'),''); }
+function flowRows(f){ /* e-mails da régua com os números somados no período */
+  const R=emRange(), wf=Object.entries(RD.workflows||{}).find(([k])=>k.includes(f.match));
+  const emails=wf?wf[1]:{};
+  return Object.entries(emails).map(([name,days])=>{ let n=zero(); for (const d in days) if (d>=R.a&&d<=R.b) n=addN(n,days[d]); return { name:emailName(name,f), n }; })
+    .sort((a,b)=>a.name.localeCompare(b.name,'pt-BR',{numeric:true}));
+}
+function renderEmail(){
+  if (!RD){ return; }
+  const R=emRange();
+  $('#em-when').textContent=R.lbl;
+  /* totais: réguas no período + disparos enviados no período */
+  let tot=zero(), base=0;
+  const flows=REGUAS.map(f=>{ const rows=flowRows(f); const n=rows.reduce((s,r)=>addN(s,r.n),zero()); tot=addN(tot,n); base+=Math.max(0,...rows.map(r=>r.n[5]),0); return { f, rows, n }; });
+  const camps=(RD.campaigns||[]).filter(c=>c.sentAt>=R.a&&c.sentAt<=R.b);
+  camps.forEach(c=>tot=addN(tot,c.n));
+  $('#em-clicks').textContent=int(tot[2]); $('#em-clicks-l').textContent=tot[2]===1?'clique para o WhatsApp':'cliques para o WhatsApp';
+  $('#em-deliv').textContent=int(tot[0]); $('#em-deliv-d').textContent=tot[3]?`${int(tot[3])} não chegaram (bounce)`:'';
+  $('#em-open').textContent=int(tot[1]); $('#em-open-d').textContent=tot[0]?rate(tot[1],tot[0])+' dos entregues':'';
+  $('#em-ctr').textContent=rate(tot[2],tot[0]); $('#em-ctr-d').textContent=tot[2]?clicksTxt(tot[2]):'';
+  $('#em-base').textContent=base?int(base):'—'; $('#em-base-d').textContent=base?'contatos no 1º e-mail':'aguardando envios';
+  const started=REGUAS.filter(f=>f.since<=RD.today).length;
+  $('#em-summary').textContent = tot[0]
+    ? `${int(tot[0])} e-mails entregues ${R.lbl}, ${rate(tot[1],tot[0])} abriram e ${clicksTxt(tot[2])} foram para o WhatsApp.`
+    : `${started} ${started===1?'régua ativa':'réguas ativas'}. Os números aparecem aqui assim que os primeiros e-mails forem entregues.`;
+
+  /* réguas */
+  $('#em-flows').innerHTML=flows.map(({f,rows,n})=>{
+    const chip=`<span class="chip"><i></i>ativa desde ${fD(f.since)}</span>`;
+    const funnel=`<div class="mini-funnel"><div><span class="l mono">ENTREGUES</span><span class="v mono">${int(n[0])}</span></div>
+      <div><span class="l mono">ABRIRAM</span><span class="v mono">${int(n[1])}</span><span class="r">${n[0]?rate(n[1],n[0]):''}</span></div>
+      <div><span class="l mono">WHATSAPP</span><span class="v mono">${int(n[2])}</span><span class="r">${n[0]?rate(n[2],n[0]):''}</span></div></div>`;
+    const list=rows.length?`<ol class="steps"><li class="head"><span></span><span>E-mail</span><span class="c">Entregues</span><span class="c">Abertura</span><span class="c hide-sm">Cliques</span></li>`
+      +rows.map((r,i)=>`<li class="${r.n[0]?'':'wait'}"><span class="n">E${i+1}</span><span class="t" title="${esc(r.name)}">${esc(r.name.replace(/^E\d+\s*/,''))}</span><span class="c">${int(r.n[0])}</span><span class="c">${r.n[0]?rate(r.n[1],r.n[0]):'—'}</span><span class="c hide-sm">${int(r.n[2])}</span></li>`).join('')+'</ol>'
+      :`<p class="flow-empty">Primeiros envios a caminho. Cada contato recebe 4 e-mails, um a cada 3 dias.</p>`;
+    return `<article class="flow"><div class="flow-h"><h3>${esc(f.label)}</h3>${chip}</div>${funnel}${list}</article>`; }).join('');
+
+  /* cliques por dia (pela data de envio) */
+  const days=daysIn(R.a,R.b);
+  const byDay=Object.fromEntries(days.map(d=>[d,0]));
+  for (const emails of Object.values(RD.workflows||{})) for (const ds of Object.values(emails)) for (const d in ds) if (d in byDay) byDay[d]+=ds[d][2];
+  camps.forEach(c=>{ if (c.sentAt in byDay) byDay[c.sentAt]+=c.n[2]; });
+  lineChart($('#em-chart'), days.map(d=>byDay[d]), { days, fmt:clicksTxt });
+  $('#em-chart-sub').textContent=fRange(R.a,R.b)+' · cada clique conta no dia em que o e-mail foi enviado';
+
+  /* disparos avulsos */
+  const all=RD.campaigns||[];
+  $('#em-camps-sub').textContent='E-mails enviados de uma vez para a base · '+(emPeriod==='all'?'desde o início':R.lbl);
+  $('#em-camps').innerHTML=camps.length
+    ? `<div class="em-row head"><span>Disparo</span><span class="c">Entregues</span><span class="c">Abertura</span><span class="c hide-sm">Cliques</span><span class="c hide-sm">Bounce</span></div>`
+      +camps.map(c=>`<div class="em-row"><span class="t"><b title="${esc(c.name)}">${esc(c.name.replace(/^\[LUZIAC\]\s*/,''))}</b><small>enviado em ${fD(c.sentAt)}</small></span>
+        <span class="c">${int(c.n[0])}</span><span class="c">${rate(c.n[1],c.n[0])}</span><span class="c hide-sm">${int(c.n[2])}</span><span class="c hide-sm">${int(c.n[3])}</span></div>`).join('')
+    : `<p class="empty">${all.length?'Nenhum disparo neste período.':'Nenhum disparo avulso ainda.'}</p>`;
+}
+$$('#em-periods .seg-btn').forEach(b=>b.addEventListener('click',()=>{ emPeriod=b.dataset.p; $$('#em-periods .seg-btn').forEach(x=>x.classList.toggle('active',x===b)); renderEmail(); }));
+fetch('rd.json?t='+Date.now(),{cache:'no-store'}).then(r=>{ if (!r.ok) throw new Error(r.status); return r.json(); }).then(d=>{ RD=d; renderEmail(); }).catch(()=>{
+  $('#em-when').textContent='em configuração';
+  $('#em-summary').textContent='A conexão com o RD Station ainda está sendo configurada.';
 });
 
 /* luz que acompanha o mouse, só no topo */
