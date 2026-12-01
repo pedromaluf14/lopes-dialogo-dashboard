@@ -1,5 +1,10 @@
 """Busca no RD Station Marketing os números dos e-mails (réguas e disparos) e grava rd.json.
 
+ATENÇÃO (dez/2026): aplicativos privados do RD não têm a permissão "Estatísticas de ações do
+RD Station Marketing", então hoje este script fica parado (sem Secrets) e quem atualiza o rd.json
+é a tarefa agendada diária do Claude, via conector do RD + scripts/rd_merge.py.
+Se o RD liberar essa permissão, basta criar os Secrets abaixo que este script volta a valer.
+
 Roda no GitHub Action logo depois do fetch_windsor.py. Precisa de três Secrets do repositório:
   RD_CLIENT_ID, RD_CLIENT_SECRET e RD_REFRESH_TOKEN  (aplicativo criado na RD Station App Store).
 Sem eles, o script só avisa e sai sem erro, para não travar a atualização do Meta.
