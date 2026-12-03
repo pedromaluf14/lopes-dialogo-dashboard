@@ -399,6 +399,10 @@ footer{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; fo
 .em-row .t{ display:flex; flex-direction:column; min-width:0; } .em-row .t b{ font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .em-row .t small{ font-size:11.5px; color:var(--muted); }
 .em-row .c{ text-align:right; font-family:var(--mono); }
 .em-note{ margin:12px 0 0; font-size:11.5px; color:var(--muted); }
+.saving{ display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin:14px 0 0; padding:10px 14px; border:1px solid var(--line); border-left:3px solid var(--good); border-radius:12px; background:var(--card-2); font-size:13px; color:var(--ink-soft); max-width:760px; }
+.saving b{ font-size:18px; font-weight:600; color:var(--good); letter-spacing:-.01em; }
+.saving .l{ font-size:10px; letter-spacing:.1em; color:var(--muted); }
+.saving:empty{ display:none; }
 @media (max-width:900px){ .flows{ grid-template-columns:1fr; } }
 @media (max-width:640px){
   .steps li{ grid-template-columns:20px minmax(0,1fr) 62px 62px; gap:6px; } .steps li.head{ letter-spacing:.03em; font-size:9.5px; } .steps .hide-sm{ display:none; }
@@ -593,6 +597,7 @@ footer{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; fo
         </div>
         <ul class="mc-list" id="mc-flows"></ul>
       </div>
+      <div class="saving" id="mc-save"></div>
       <p class="em-note" id="mc-note"></p>
     </section>
 
@@ -629,6 +634,7 @@ footer{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; fo
       <span class="tag mono"><span class="v">RD STATION</span>E-mail marketing<span class="live"></span></span>
       <h1 class="hero-title sm"><span class="grad" id="em-clicks">—</span> <span id="em-clicks-l">cliques para o WhatsApp</span><br><span class="soft" id="em-when">carregando…</span></h1>
       <p class="summary" id="em-summary"></p>
+      <div class="saving" id="em-save"></div>
       <div class="filter-row">
         <div class="seg" id="em-periods">
           <button type="button" class="seg-btn active" data-p="7d" title="Os últimos 7 dias, contando hoje.">Últimos 7 dias</button>
@@ -1089,6 +1095,9 @@ function igRange(){
 }
 function igSum(a,b){ const t=new Array(10).fill(0); let n=0; for (const d of daysIn(a,b)){ const v=IG.daily[d]; if (!v) continue; n++; v.forEach((x,i)=>t[i]+=x); } return { t, n }; }
 const dlt=(cur,prev)=>prev?chg(cur/prev-1,true)+'<span class="prev">vs período anterior</span>':'';
+/* Saving: cada pessoa que foi pro WhatsApp vale um lead que não precisou ser comprado em mídia. */
+const CPL_REF=60;
+const savingHTML=(n,lbl)=>`<span class="l mono">SAVING EM MÍDIA</span><b class="mono">${brl(n*CPL_REF)}</b><span>${lbl} · ${int(n)} ${n===1?'lead':'leads'} × CPL médio de ${brl(CPL_REF)}</span>`;
 function mcTotals(a,b){
   const base=(MC&&MC.baseline&&MC.baseline.flows)||[]; let ti=0, tw=0, pi=0, pw=0; const by={};
   base.forEach(f=>{ ti+=f.runs; tw+=f.clicks; const k=f.key||f.name; by[k]=by[k]||{ name:f.name, i:0, w:0 }; by[k].i+=f.runs; by[k].w+=f.clicks; });
@@ -1121,6 +1130,7 @@ function renderIG(){
   $('#mc-sub').textContent='Total acumulado desde o início das automações · ManyChat';
   $('#mc-flows').innerHTML=`<li class="head"><span>Automação</span><span class="c">Interagiram</span><span class="c">WhatsApp</span></li>`
     +M.by.map(f=>`<li><span>${esc(f.name)}</span><span class="c">${int(f.i)}</span><span class="c">${int(f.w)}</span></li>`).join('');
+  $('#mc-save').innerHTML=M.tw?savingHTML(M.tw,'desde o início')+(hasDaily&&M.pw?`<span>· ${brl(M.pw*CPL_REF)} ${R.lbl}</span>`:''):'';
   $('#mc-note').textContent=MC&&MC.baseline?`Inclui ${int(MC.baseline.flows.reduce((s,f)=>s+f.runs,0))} interações registradas pelo ManyChat até ${fD(MC.baseline.date)}; a partir daí, cada pessoa é registrada uma a uma.`:'';
 
   /* gráficos */
@@ -1189,6 +1199,7 @@ function renderEmail(){
   $('#em-deliv').textContent=int(tot[0]); $('#em-deliv-d').textContent=tot[3]?`${int(tot[3])} não chegaram (bounce)`:'';
   $('#em-open').textContent=int(tot[1]); $('#em-open-d').textContent=tot[0]?rate(tot[1],tot[0])+' dos entregues':'';
   $('#em-ctr').textContent=rate(tot[2],tot[0]); $('#em-ctr-d').textContent=tot[2]?clicksTxt(tot[2]):'';
+  $('#em-save').innerHTML=tot[2]?savingHTML(tot[2],R.lbl):'';
   $('#em-base').textContent=base?int(base):'—'; $('#em-base-d').textContent=base?'contatos no 1º e-mail':'aguardando envios';
   const started=REGUAS.filter(f=>f.since<=RD.today).length;
   $('#em-summary').textContent = tot[0]
