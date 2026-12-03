@@ -26,9 +26,9 @@ OUT = "instagram.json"
 THUMBS = "assets/ig"
 TZ = ZoneInfo("America/Sao_Paulo")
 DAYS_BACK = 92
-POSTS_DAYS = 62
+POSTS_DAYS = 180
 
-DAY_FIELDS = ["reach", "follower_count"]
+DAY_FIELDS = ["reach"]
 TOTAL_FIELDS = ["views", "accounts_engaged", "total_interactions", "likes", "comments", "shares", "saves", "profile_links_taps"]
 # ordem das colunas em daily[data]
 COLS = ["reach", "views", "accounts_engaged", "total_interactions", "likes", "comments", "shares", "saves", "profile_links_taps", "follower_count"]
@@ -100,8 +100,9 @@ def main():
     daily = old.get("daily", {})
 
     fresh = {}
-    for fields in (DAY_FIELDS, TOTAL_FIELDS):
-        for r in windsor(api_key, ["date"] + fields, start, yday.isoformat()):
+    f30 = (today - dt.timedelta(days=29)).isoformat()   # a Meta só entrega novos seguidores dos últimos 30 dias
+    for fields, a in ((DAY_FIELDS, start), (TOTAL_FIELDS, start), (["follower_count"], f30)):
+        for r in windsor(api_key, ["date"] + fields, a, yday.isoformat()):
             d = str(r.get("date") or "")[:10]
             if not d:
                 continue

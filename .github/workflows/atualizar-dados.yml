@@ -27,6 +27,11 @@ jobs:
           WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
         run: python scripts/fetch_windsor.py
 
+      - name: Buscar Instagram no Windsor.ai
+        env:
+          WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
+        run: python scripts/fetch_instagram.py
+
       - name: Buscar e-mails no RD Station
         env:
           RD_CLIENT_ID: ${{ secrets.RD_CLIENT_ID }}
@@ -38,7 +43,7 @@ jobs:
         run: |
           git config user.name "painel-bot"
           git config user.email "painel-bot@users.noreply.github.com"
-          git add -A metrics.json rd.json assets/
+          git add -A metrics.json rd.json instagram.json manychat.json assets/
           if git diff --cached --quiet; then
             echo "Sem mudanças nos dados."
           else
